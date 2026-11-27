@@ -33,6 +33,13 @@
 6. Deep dive (˜10 mins)
    - Mainly to satisfy the non-fuctional reqs (`..ities`) we had noted down.
 
+# Networking essentials
+
+- Three important layers:
+  1. Application layer (7): Protocols: DNS, HTTP, WebSockets, WebRTC etc.
+  2. Transport layer (4): E2E delivery. Reliability, flow control, etc. Protocols: TCP, UDP, QUIC
+  3. Network layer (3): Routing, packets etc. Protocols: IP
+
 # On Contention
 
 - Contention is when multiple DB transactions are wanting to read/update the same resource (think row)
