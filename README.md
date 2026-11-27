@@ -38,6 +38,10 @@
 - Three important layers:
   1. Application layer (7): Protocols: DNS, HTTP, WebSockets, WebRTC etc.
   2. Transport layer (4): E2E delivery. Reliability, flow control, etc. Protocols: TCP, UDP, QUIC
+     - Keep TCP first choice - all guarantees but slow due to 3-way handshake.
+     - UDP when - low latency, some data loss acceptable, high volume transfer, web browser support not needed etc.
+       ![tcp-upd-comparision](img/tcp-udp.png)
+
   3. Network layer (3): Routing, packets etc. Protocols: IP
 
 # On Contention
