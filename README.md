@@ -51,7 +51,7 @@
      - UDP when - low latency, some data loss acceptable, high volume transfer, web browser support not needed etc.
        ![tcp-upd-comparision](img/tcp-udp.png)
      - L4 loadbalacing is per connection! i.e. the L4 loadbalances
-       a connection to a backend client when it is established. Therefore, once established, all messages on the same connection go to the same client.
+       a connection to a backend client when it is established. Therefore, once established, all messages on the same connection go to the same client. Use L4 LBs for WebSockets.
 
   3. Network layer (3): Routing, packets etc. Protocols: IP
 
