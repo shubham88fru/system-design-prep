@@ -44,10 +44,14 @@
      - Server Sent Events (SSE): Realtime push communication. SSE is a nice hack on top of HTTP that allows a server to stream many messages, over time, in a single response from the server.
      - WebSockets: Real-time bidirectional communication.
      - WebRTC: Peer-to-peer communication. Useful when desingning collaborative applications like doc editors (however, other things like CRDTs are more widely used for doc editors instead of WebRTC), audio/video conferencing etc. Uses UDP! (all other's above are TCP based)
+     - L7 loadbalancers, loadbalance per message, i.e. each message (even if on the same TCP connection), can route to
+       a different backend client.
   2. Transport layer (4): E2E delivery. Reliability, flow control, etc. Protocols: TCP, UDP, QUIC
      - Keep TCP first choice - all guarantees but slow due to 3-way handshake.
      - UDP when - low latency, some data loss acceptable, high volume transfer, web browser support not needed etc.
        ![tcp-upd-comparision](img/tcp-udp.png)
+     - L4 loadbalacing is per connection! i.e. the L4 loadbalances
+       a connection to a backend client when it is established. Therefore, once established, all messages on the same connection go to the same client.
 
   3. Network layer (3): Routing, packets etc. Protocols: IP
 
