@@ -37,6 +37,13 @@
 
 - Three important layers:
   1. Application layer (7): Protocols: DNS, HTTP, WebSockets, WebRTC etc.
+     - REST: Default choice.
+     - GraphQL: Solve over/under fetching problem. Get exactly the data needed, not less, not more. Use when flexibility of API responses is important.
+     - gRPC: low latency S2S communication.
+       ![http-rest-grpc](img/http-rest-grpc.png)
+     - Server Sent Events (SSE): Realtime push communication. SSE is a nice hack on top of HTTP that allows a server to stream many messages, over time, in a single response from the server.
+     - WebSockets: Real-time bidirectional communication.
+     - WebRTC: Peer-to-peer communication. Useful when desingning collaborative applications like doc editors (however, other things like CRDTs are more widely used for doc editors instead of WebRTC), audio/video conferencing etc. Uses UDP! (all other's above are TCP based)
   2. Transport layer (4): E2E delivery. Reliability, flow control, etc. Protocols: TCP, UDP, QUIC
      - Keep TCP first choice - all guarantees but slow due to 3-way handshake.
      - UDP when - low latency, some data loss acceptable, high volume transfer, web browser support not needed etc.
