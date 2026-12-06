@@ -67,6 +67,9 @@
       - DELETE: Removes a resource. Idempotent.
   2.  GraphQL
   3.  RPC
+- Pagination:
+  1.  Offset based pagination: Simple. Client specifies how many records to skip and how many to return. e.g. /events?offset=20&limit=10. Not a great option when the list is updating in realtime, may lead to missed/duplicate records in response.
+  2.  Cursor based pagination: Harder to implement, solves the problem of offset based pagination by using a pointer to a specific record instead of counting from the beginning. A cursor is returned in response, and the client passes the cursort to fetch next page.
 
 # On Contention
 
