@@ -55,6 +55,19 @@
 
   3. Network layer (3): Routing, packets etc. Protocols: IP
 
+# On API Design
+
+- ![api-choices](img/api-choices.png)
+- API Choices:
+  1.  REST
+      - GET: Get a resource. Idempotent.
+      - POST: Create a new resource. Not idempotent, multiple calls create multiple resources.
+      - PUT: Replance a resource with the body, i.e. create if doesn't exist or update if exist. Idempotent.
+      - PATCH: Updates part of an existing resource. Not guaranteed to be idempotent. Depends on implementation.
+      - DELETE: Removes a resource. Idempotent.
+  2.  GraphQL
+  3.  RPC
+
 # On Contention
 
 - Contention is when multiple DB transactions are wanting to read/update the same resource (think row)
