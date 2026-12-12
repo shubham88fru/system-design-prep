@@ -71,6 +71,32 @@
   1.  Offset based pagination: Simple. Client specifies how many records to skip and how many to return. e.g. /events?offset=20&limit=10. Not a great option when the list is updating in realtime, may lead to missed/duplicate records in response.
   2.  Cursor based pagination: Harder to implement, solves the problem of offset based pagination by using a pointer to a specific record instead of counting from the beginning. A cursor is returned in response, and the client passes the cursort to fetch next page.
 
+# On Data Modeling
+
+- Database choices:
+  1.  Relational DB:
+      - Keep default choice.
+      - Use when strong consistency needed (ACID), scale.
+      - Good for normalizing data.
+      - E.g. PostgreSQL, SQLite, etc.
+  2.  Document DB:
+      - Use when schema fast evolving, scale (high write throughput needed), deeply nested relations that would otherwise need a lot of joins in SQL.
+      - Denormalized data (i.e. same data in multiple places)
+      - E.g. MongoDB, CouchDB, etc.
+  3.  Key-Value Store:
+      - Good for high read-write usecases with simple key based read/write, that don't need complex queries.
+      - E.g. Redis, DynamoDB
+  4.  Wide-Column DB:
+      - Organize data into column families where rows can have different sets of columns. They're optimized for massive write-heavy workloads and time-series data.
+      - Works fast because they are essentially append only writes
+      - Use for massive write volumes, time-series dta, analytics workloads
+      - E.g. Cassandra, HBase, etc.
+      - ![wide-column-db](img/wide-column-db.png)
+  5.  Graph DB:
+      - Stores data as nodes and edges, optimizing for traversing relationships b/w entities.
+      - Almost never needed. So avoid. Even FB, Twitter, LinkedIn, etc model relationships using SQL DBs
+      - E.g. Neo4j, Amazon Neptune, etc.
+
 # On Contention
 
 - Contention is when multiple DB transactions are wanting to read/update the same resource (think row)
