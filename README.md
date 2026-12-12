@@ -77,7 +77,7 @@
   1.  Relational DB:
       - Keep default choice.
       - Use when strong consistency needed (ACID), scale.
-      - Good for normalizing data.
+      - Good for normalizing data (i.e. one data lives in one place, not duplicated at multiple places)
       - E.g. PostgreSQL, SQLite, etc.
   2.  Document DB:
       - Use when schema fast evolving, scale (high write throughput needed), deeply nested relations that would otherwise need a lot of joins in SQL.
@@ -96,6 +96,13 @@
       - Stores data as nodes and edges, optimizing for traversing relationships b/w entities.
       - Almost never needed. So avoid. Even FB, Twitter, LinkedIn, etc model relationships using SQL DBs
       - E.g. Neo4j, Amazon Neptune, etc.
+- Usual steps to follow:
+  1. Determine the type of database you'll use
+  2. List the columns needed to fulfill the functional requirements for each entity
+  3. Specify primary and foreign keys for each relationship
+  4. Determine which columns need indexes (if any)
+  5. Determine whether you need to denormalize for performance
+  6. Consider whether sharding is necessary. If yes, choose a shard key that matches your main access pattern.
 
 # On Contention
 
