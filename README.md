@@ -104,6 +104,13 @@
   5. Determine whether you need to denormalize for performance
   6. Consider whether sharding is necessary. If yes, choose a shard key that matches your main access pattern.
 
+# On DB Indexing
+
+- Types of indexes:
+  1. B-Tree Indexes: Acheives fast search and update of data by maintaining a balanced tree
+     structure that minimizes the number of disk reads needed to find any piece of data.
+     ![b-tree](img/b-tree.png)
+
 # On Contention
 
 - Contention is when multiple DB transactions are wanting to read/update the same resource (think row)
