@@ -107,9 +107,15 @@
 # On DB Indexing
 
 - Types of indexes:
-  1. B-Tree Indexes: Acheives fast search and update of data by maintaining a balanced tree
-     structure that minimizes the number of disk reads needed to find any piece of data.
-     ![b-tree](img/b-tree.png)
+  1. B-Tree Indexes:
+     - Acheives fast search and update of data by maintaining a balanced tree
+       structure that minimizes the number of disk reads needed to find any piece of data.
+       ![b-tree](img/b-tree.png)
+     - Has several advantages:
+       - maintains sorted so range queries, ORDER BYs etc are fast.
+       - self balances, so random inserts and deletes of rows don't degrade performance a lot.
+       - handle both equality (email='x') and range searches (age > 25) equally well.
+     - keep this default choice for interviews.
 
 # On Contention
 
