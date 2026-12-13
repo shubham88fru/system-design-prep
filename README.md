@@ -116,6 +116,13 @@
        - self balances, so random inserts and deletes of rows don't degrade performance a lot.
        - handle both equality (email='x') and range searches (age > 25) equally well.
      - keep this default choice for interviews.
+  2. LSM Tree (Log structured merge trees) Indexes:
+     - Solve the problem of indexes for write heavy system. B-Tree indexes will become a performance bottleneck in such cases. LSM Trees are fundamentally for write heavy workloads (e.g. time seres database, logging system, analytics platforms etc) where you're constantly ingesting data but queries are less frequent or can tolerate some latency.
+     - With B-trees, each index is its own separate structure that you can create on any column. LSM trees don't work this way. The LSM tree is the storage format for your entire table, sorted by the primary key.
+     - Instead of updating data in place like B-trees, LSM trees use an append-only approach that's built for write-heavy workloads. LSM trees solve the write problem by batching writes in memory and flushing them to disk sequentially.
+       ![lsm-tree](img/lsm-tree.png)
+     - The disadvantage:
+       - Although the write performance gains are huge, LSM tree indexes have degraded runtime performance becaue of the fact that at any time, the data can be at one of the 2-3 different places - Memtable, or Immutable memtable, or on the disk in SSTable. Therefore, worst case, a search might have to go through all these places before the record is found. Solves this problem by various techniques like - Bloom filters, Sparse Indexes, Compaction strategies.
 
 # On Contention
 
