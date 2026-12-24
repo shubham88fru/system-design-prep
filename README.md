@@ -128,6 +128,14 @@
        ![hash-index](img/hash-indexes.png)
      - The disadvantage:
        - Useless for range queries etc.
+  4. Geospatial Indexes
+     - Geohash
+       - Simple and helps leverage the benifits of B-trees indexes for 2D data. The has preserves proximity of close/far locations.
+         ![GeoHash](img/geohash.png)
+     - Quadtrees
+       - ![QuadTree](img/quadtree.png)
+     - R-Tree
+       - ![R-Tree](img/r-tree.png)
 
 # On Contention
 
