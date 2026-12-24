@@ -123,6 +123,11 @@
        ![lsm-tree](img/lsm-tree.png)
      - The disadvantage:
        - Although the write performance gains are huge, LSM tree indexes have degraded runtime performance becaue of the fact that at any time, the data can be at one of the 2-3 different places - Memtable, or Immutable memtable, or on the disk in SSTable. Therefore, worst case, a search might have to go through all these places before the record is found. Solves this problem by various techniques like - Bloom filters, Sparse Indexes, Compaction strategies.
+  3. Hash Indexes
+     - O(1) lookups.
+       ![hash-index](img/hash-indexes.png)
+     - The disadvantage:
+       - Useless for range queries etc.
 
 # On Contention
 
