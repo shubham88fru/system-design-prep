@@ -143,6 +143,16 @@
        - Memory overhead to store the indexes
        - performance implication since the indexes need to be updated upon a change in the document.
 
+- Index optimization patterns:
+  - Composite index
+    - Instead of creating multiple indexes (that even though is better than no index at all, still has
+      the overhead of the database having to merge/intersect the results of the two indexes results), just
+      create one index with both columns for e.g.
+      ![composite-index](img/composite-index.png)
+  - Covering index
+
+- ![indexes-flowchart](img/indexes-flowchart.png)
+
 # On Contention
 
 - Contention is when multiple DB transactions are wanting to read/update the same resource (think row)
