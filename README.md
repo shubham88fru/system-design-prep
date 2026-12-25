@@ -136,6 +136,12 @@
        - ![QuadTree](img/quadtree.png)
      - R-Tree
        - ![R-Tree](img/r-tree.png)
+  5. Inverted Indexes
+     - B-tree indexes can only help with prefix matches (like 'database%') or suffix matches (if you index the reversed content). When the pattern could match anywhere within the text, the database has no choice but to check every character of every post, reading entire text fields into memory to look for matches.
+     - Inverted Indexes are best suited for full-text search usecases. Words are mapped to documents that contain those words.
+     - The disadvantage:
+       - Memory overhead to store the indexes
+       - performance implication since the indexes need to be updated upon a change in the document.
 
 # On Contention
 
