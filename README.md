@@ -165,6 +165,11 @@
       Instead of very request travelling to the origin server, a CDN stores copies of the content in
       the edge servers. e.g. Cloudflare, Akamai, etc.
       ![cdn.png](img/cdn.png)
+    - Even though modern CDNs can cache API responses and dynamic content, in system design interviews the safest time to introduce a CDN is when your system serves static media at scale.
+  - Client side caching:
+    - Client-side caching stores data close to the requester to avoid unnecessary network calls. This usually means the user's device, like a browser (HTTP cache, localStorage) or mobile app using local memory or on-device storage. But it can also mean caching within a client library. For example, Redis clients cache cluster metadata like which nodes are in the cluster and which slots are assigned to them. That way, the client can route requests directly to the right node without querying the cluster on every operation.
+    - This could be problematic in situations where we don't have control of the client, because the cache is completely on client side and it can go stale with no way to invalidate the cache or refresh it etc.
+      ![client-caching](img/client-caching.png)
 
 # On Contention
 
