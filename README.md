@@ -153,6 +153,19 @@
 
 - ![indexes-flowchart](img/indexes-flowchart.png)
 
+# On Caching
+
+- Serves data from memory instead of disk read, therefore super fast.
+- Places where you'd typically put caches:
+  - External caching (default choice in interview):
+    - A distributed cache (Redis/Memcached, etc) typically shared by all app servers.
+      ![external-cache](img/external-cache.png)
+  - Content Delivery Network (CDN):
+    - CDNs are geographically distributed network of servers that cache content closer to users.
+      Instead of very request travelling to the origin server, a CDN stores copies of the content in
+      the edge servers. e.g. Cloudflare, Akamai, etc.
+      ![cdn.png](img/cdn.png)
+
 # On Contention
 
 - Contention is when multiple DB transactions are wanting to read/update the same resource (think row)
