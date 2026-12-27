@@ -170,6 +170,11 @@
     - Client-side caching stores data close to the requester to avoid unnecessary network calls. This usually means the user's device, like a browser (HTTP cache, localStorage) or mobile app using local memory or on-device storage. But it can also mean caching within a client library. For example, Redis clients cache cluster metadata like which nodes are in the cluster and which slots are assigned to them. That way, the client can route requests directly to the right node without querying the cluster on every operation.
     - This could be problematic in situations where we don't have control of the client, because the cache is completely on client side and it can go stale with no way to invalidate the cache or refresh it etc.
       ![client-caching](img/client-caching.png)
+  - In-process caching:
+    - Cache data within the app server process itself. Its even faster than distributed caches like Redis etc since it avoids Network calls too.
+    - Fast but the obvious problem is that each server holds its own cache and there's no shared source of truth.
+      ![in-process-cache](img/inprocess-cache.png)
+    - Use in-process caching for small, frequently accessed values that rarely change. It is great for speed but not a replacement for Redis.
 
 # On Contention
 
