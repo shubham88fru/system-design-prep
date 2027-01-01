@@ -181,6 +181,12 @@
         - Check in cache, if present, return, otherwise fetch from db, store in cache and then return.
           ![cache-aside-pattern](img/cache-aside-pattern.png)
         - Cache-aside only caches data when needed, which keeps the cache lean. The downside is that a cache miss causes extra latency.
+      - Write-Through Caching:
+        - the application writes only to the cache. The cache then synchronously writes to the database before returning to the application. The write operation does not complete until both the cache and database are updated (this is important).
+        - In general, doing this requires the caching implementation to support write through either out of the box or through some sdk/framework level support, i.e. the caching implementation _must_ succeed a write only when the data is written to the DB.
+          ![write-through-cache](img/write-through-cache.png)
+        - Tradeoff is slower write (coz cache+db both need to be written), cache pollution coz a lot of data that is never read back will also be written. System can also end up in incosistent state if write to cache succeeds but fails for DB, etc.
+        - Use this architecture _only_ when reads _must_ always return fresh data and the system can tolerate slightly slower writes.
 
 # On Contention
 
