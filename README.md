@@ -175,6 +175,12 @@
     - Fast but the obvious problem is that each server holds its own cache and there's no shared source of truth.
       ![in-process-cache](img/inprocess-cache.png)
     - Use in-process caching for small, frequently accessed values that rarely change. It is great for speed but not a replacement for Redis.
+  - Cache Architectures:
+    - Defines how we read and write to cache. This decision changes performance, consistency and complexity of the system:
+      - Cache-Aside (Lazy loading) (Keep as default choice for interviews):
+        - Check in cache, if present, return, otherwise fetch from db, store in cache and then return.
+          ![cache-aside-pattern](img/cache-aside-pattern.png)
+        - Cache-aside only caches data when needed, which keeps the cache lean. The downside is that a cache miss causes extra latency.
 
 # On Contention
 
