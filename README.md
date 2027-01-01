@@ -23,7 +23,7 @@
 
 1. **Requirements (features)** (~5 mins)
    - **Functional:** "The user should be able to..."
-   - **Non-functional:** "The system should be..." Think *-ities*, CAP, latency, scalability, reliability.
+   - **Non-functional:** "The system should be..." Think _-ities_, CAP, latency, scalability, reliability.
      - Quantify these too. For example, "latency should be less than 100 ms" instead of "low latency."
 
 2. **Core entities** (~2 mins)
@@ -45,7 +45,7 @@
    - Start with a simple design for each component that satisfies the APIs, even if it seems naive. Complexity will come naturally as we start satisfying the non-functional requirements. Tackle it in the deep dive.
 
 6. **Deep dive** (~10 mins)
-   - Mainly to satisfy the non-functional requirements (the *-ities*) we noted down.
+   - Mainly to satisfy the non-functional requirements (the _-ities_) we noted down.
 
 ## Networking Essentials
 
@@ -283,7 +283,7 @@ This is about **how we read from and write to the cache**. The choice affects pe
 
 The application writes only to the cache. The cache then synchronously writes to the database before returning to the application. **The write does not complete until both the cache and the database are updated.**
 
-This usually requires write-through support out of the box or at the SDK/framework level. The cache *must* report success only after the data is written to the DB.
+This usually requires write-through support out of the box or at the SDK/framework level. The cache _must_ report success only after the data is written to the DB.
 
 ![Write-through cache with synchronous database writes](img/write-through-cache.png)
 
@@ -293,7 +293,7 @@ This usually requires write-through support out of the box or at the SDK/framewo
 - Cache pollution because data that may never be read is also cached.
 - Possible inconsistency if the cache write succeeds but the DB write fails.
 
-**Use this only when** reads *must* always return fresh data and the system can tolerate slightly slower writes.
+**Use this only when** reads _must_ always return fresh data and the system can tolerate slightly slower writes.
 
 #### Write-Behind (Write-Back) Caching
 
@@ -314,6 +314,32 @@ This is the read equivalent of write-through. In both patterns, the cache acts a
 ![Read-through cache fetching data on a miss](img/read-through-cache.png)
 
 **Trade-off:** Centralizes caching logic but adds complexity and needs SDK/framework support, just like write-through. In practice, rarely used outside specialized systems like CDNs.
+
+### Cache Eviction Policies
+
+Caches are memory crunch and therefore an eviction policy is needed to keep cleaning up the cache of data that is no longer frequently read.
+
+#### LRU (Least Recently Used) (Use by default)
+
+LRU evicts the item that has not been accessed for the longest time. It tracks access order using a linked list or ring buffer so the least recently used item can be removed in constant time.
+
+#### LFU (Least frequently used)
+
+LFU evicts the item that has been accessed the least. It maintains a counter for each key and removes the one with the lowest frequency.
+
+This works well when certain keys are consistently popular over time, like trending videos or top playlists. (Otherwise, the cache will end up being updated too often, which has performance implications).
+
+#### FIFO (First In First Out)
+
+FIFO evicts the oldest item in the cache based only on insertion time. It can be implemented with a simple queue, but it ignores usage patterns.
+
+Because it may evict items that are still hot, it is rarely used in real systems beyond simple caching layers.
+
+#### TTL (Time To Live)
+
+TTL is not an eviction policy by itself. Instead, it sets an expiration time for each key and removes entries that are too old. It is often combined with LRU or LFU to balance freshness and memory usage.
+
+TTL is a must have when data must eventually refresh, like API responses or session tokens.
 
 ## Contention
 
