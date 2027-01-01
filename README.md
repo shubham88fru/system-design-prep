@@ -187,6 +187,10 @@
           ![write-through-cache](img/write-through-cache.png)
         - Tradeoff is slower write (coz cache+db both need to be written), cache pollution coz a lot of data that is never read back will also be written. System can also end up in incosistent state if write to cache succeeds but fails for DB, etc.
         - Use this architecture _only_ when reads _must_ always return fresh data and the system can tolerate slightly slower writes.
+      - Write-Behind (Write-Back) Caching:
+        - With write-behind caching, the application writes only to the cache. The cache batches and writes the data to the database asynchronously in the background.
+          ![write-behing-cache](img/write-behind-cache.png)
+        - This design makes writes extremely fast, however at a big risk of losing writes to DB if the cache fails before writing to DB. So this is good for usecases that need fast write and occasional data loss is acceptable e.g. metrics pipelines, analytics, etc.
 
 # On Contention
 
