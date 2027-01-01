@@ -189,8 +189,13 @@
         - Use this architecture _only_ when reads _must_ always return fresh data and the system can tolerate slightly slower writes.
       - Write-Behind (Write-Back) Caching:
         - With write-behind caching, the application writes only to the cache. The cache batches and writes the data to the database asynchronously in the background.
-          ![write-behing-cache](img/write-behind-cache.png)
+          ![write-behind-cache.png](img/write-behind-cache.png)
         - This design makes writes extremely fast, however at a big risk of losing writes to DB if the cache fails before writing to DB. So this is good for usecases that need fast write and occasional data loss is acceptable e.g. metrics pipelines, analytics, etc.
+      - Read-Through Caching:
+        - The cache acts as a smart proxy. Your application never talks to the database directly. On a cache miss, the cache itself fetches from the database, stores the data, and returns it.
+        - This is the read equivalent of write-through. In both patterns, the cache acts as an intermediary that handles database operations. Read-through manages reads, write-through manages writes.
+          ![read-through-cache.png](img/read-through-cache.png)
+        - This design centralizes caching logic but adds complexity just like write through cache and needs sdk/framework level support from the caching implementation. In practice, rarely used other than in specialized systems like CDN which do exactly this type of caching.
 
 # On Contention
 
